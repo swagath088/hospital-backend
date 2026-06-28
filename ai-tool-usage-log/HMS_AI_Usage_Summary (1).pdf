@@ -1,0 +1,28 @@
+AI Usage Summary
+This document summarizes how ChatGPT assisted during development of the Mini Hospital
+Management System. It is a concise overview of AI-assisted development activities.
+Areas of Assistance
+• Project planning and folder structure.
+• Django REST API debugging.
+• JWT authentication troubleshooting.
+• Google OAuth2 integration for Google Calendar.
+• Google Calendar event creation for doctors and patients.
+• Availability slot validation (past dates/times).
+• Appointment booking logic and race-condition discussion using transaction.atomic() and
+select_for_update().
+• Serverless email service setup using the Serverless Framework.
+• Gmail SMTP/App Password troubleshooting.
+• Responsive React/CSS improvements.
+• General debugging of HTTP errors, imports, and configuration issues.
+Typical Questions
+• Google refresh token troubleshooting.
+• OAuth callback configuration.
+• Calendar event creation.
+• DELETE/PUT API debugging.
+• Responsive UI fixes.
+• Serverless Offline configuration.
+• Welcome and booking confirmation emails.
+• Appointment validation improvements.
+Final Note
+The developer reviewed, tested, and integrated all code into the final project. AI assistance was
+primarily used for debugging, implementation guidance, and explanations

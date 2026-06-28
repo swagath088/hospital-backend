@@ -1,0 +1,17 @@
+{
+  "name": "hospitalmanagement",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "serverless": "^4.38.1",
+    "serverless-offline": "^14.7.4"
+  }
+}
