@@ -1,6 +1,14 @@
-# Mini Hospital Management System (HMS)
+# Mini Hospital Management System (Backend)
 
-A Mini Hospital Management System developed using **Django REST Framework**, **React**, **Google Calendar API**, and a **Serverless Email Service**. The system provides separate dashboards for doctors and patients, allowing appointment booking, availability management, calendar synchronization, and automated email notifications.
+## Overview
+
+This repository contains the backend implementation of the **Mini Hospital Management System (HMS)** developed using **Django REST Framework**.
+
+The backend provides REST APIs for authentication, doctor availability management, appointment booking, Google Calendar integration, and serverless email notifications.
+
+**Frontend Repository:**
+
+https://github.com/swagath088/hospital
 
 ---
 
@@ -9,8 +17,7 @@ A Mini Hospital Management System developed using **Django REST Framework**, **R
 ## Prerequisites
 
 * Python 3.11+
-* Node.js
-* npm
+* Node.js & npm
 * Git
 
 ---
@@ -18,65 +25,39 @@ A Mini Hospital Management System developed using **Django REST Framework**, **R
 ## Clone the Repository
 
 ```bash
-git clone https://github.com/swagath088/hospital-backend
+git clone https://github.com/swagath088/hospital-backend.git
 
-cd HospitalManagement
+cd hospital-backend
 ```
 
 ---
 
-## Backend (Django)
-
-Install dependencies:
+## Install Python Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Apply migrations:
+---
+
+## Apply Database Migrations
 
 ```bash
 python manage.py migrate
 ```
 
-Run the Django server:
+---
+
+## Run Django Server
 
 ```bash
 python manage.py runserver
 ```
 
-Backend URL:
+Backend will run at:
 
 ```
 http://127.0.0.1:8000
-```
-
----
-
-## Frontend (React)
-
-Navigate to the React project:
-
-```bash
-cd hospital
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Run the application:
-
-```bash
-npm run dev
-```
-
-Frontend URL:
-
-```
-http://127.0.0.1:5173
 ```
 
 ---
@@ -95,13 +76,13 @@ Install dependencies:
 npm install
 ```
 
-Start the serverless service:
+Run the service:
 
 ```bash
 serverless offline
 ```
 
-Serverless URL:
+Serverless endpoint:
 
 ```
 http://localhost:3000
@@ -111,7 +92,9 @@ http://localhost:3000
 
 ## Environment Variables
 
-Create a `.env` file and configure:
+Create a `.env` file for local development.
+
+Example:
 
 ```
 EMAIL_ADDRESS=your_email@gmail.com
@@ -124,35 +107,58 @@ GOOGLE_CLIENT_SECRET=your_google_client_secret
 GOOGLE_REDIRECT_URI=http://localhost:8000/google/callback/
 ```
 
+**Important**
+
+Do not commit:
+
+* `.env`
+* `credentials.json`
+
 ---
 
 # System Architecture
 
-The application consists of three major components.
+The backend consists of the following components.
 
-## Django Backend
+## Authentication
 
-Responsible for:
-
-* User Authentication
-* Doctor Management
-* Patient Management
-* Availability Management
-* Appointment Booking
-* Google Calendar Integration
-* Calling the Serverless Email Service
+* JWT Authentication
+* Role-Based Authorization
+* Doctor Login
+* Patient Login
 
 ---
 
-## React Frontend
+## Doctor Module
 
-Responsible for:
-
+* Doctor Registration
 * Doctor Dashboard
+* Add Availability
+* Update Availability
+* Delete Availability
+* View Appointments
+
+---
+
+## Patient Module
+
+* Patient Registration
 * Patient Dashboard
-* Appointment Booking Interface
-* Availability Management
-* Responsive User Interface
+* View Doctors
+* View Available Slots
+* Book Appointment
+* Cancel Appointment
+
+---
+
+## Google Calendar Integration
+
+After a successful booking:
+
+* A calendar event is created for the doctor.
+* A calendar event is created for the patient.
+
+Google OAuth2 is used for authorization.
 
 ---
 
@@ -160,12 +166,12 @@ Responsible for:
 
 Implemented using the Serverless Framework.
 
-Responsible for:
+Supported email triggers:
 
-* Welcome Email after Registration
-* Appointment Confirmation Email
+* SIGNUP_WELCOME
+* BOOKING_CONFIRMATION
 
-The Django backend communicates with the serverless function using HTTP POST requests.
+The Django backend communicates with the serverless service through HTTP POST requests.
 
 ---
 
@@ -173,26 +179,26 @@ The Django backend communicates with the serverless function using HTTP POST req
 
 ## Problem
 
-Preventing two patients from booking the same appointment slot at the same time.
+Preventing two patients from booking the same appointment slot simultaneously.
 
 ## Option 1
 
-Check whether the slot is already booked before creating an appointment.
+Check whether the slot is already booked before creating the appointment.
 
-This approach could allow two users to book the same slot if both requests arrive simultaneously.
+This approach can fail when multiple booking requests occur at the same time.
 
 ## Option 2 (Chosen)
 
-Use Django database transactions with:
+Use:
 
 * transaction.atomic()
 * select_for_update()
 
-The selected availability slot is locked until the transaction finishes.
+The database locks the selected availability row until the transaction completes.
 
 ## Why This Approach?
 
-Using database row locking guarantees that only one patient can successfully book a slot. This prevents duplicate appointments and maintains data consistency during concurrent booking requests.
+This guarantees that only one patient can book a slot at a time, preventing race conditions and duplicate bookings while maintaining data consistency.
 
 ---
 
@@ -202,15 +208,14 @@ Using database row locking guarantees that only one patient can successfully boo
 * Patient Registration
 * JWT Authentication
 * Role-Based Authorization
-* Doctor Dashboard
-* Patient Dashboard
 * Doctor Availability Management
 * Appointment Booking
 * Appointment Cancellation
 * Appointment Completion
 * Google Calendar Integration
 * Serverless Email Notifications
-* Responsive User Interface
+* Dashboard Statistics
+* Responsive REST API
 
 ---
 
@@ -224,13 +229,6 @@ Using database row locking guarantees that only one patient can successfully boo
 * SQLite
 * Simple JWT
 
-## Frontend
-
-* React
-* Axios
-* React Router
-* CSS
-
 ## External Services
 
 * Google Calendar API
@@ -242,35 +240,35 @@ Using database row locking guarantees that only one patient can successfully boo
 
 # Limitations
 
-Current limitations of the project include:
+Current limitations include:
 
 * Designed primarily for local development.
-* Uses Gmail SMTP for email delivery.
+* SQLite database is used.
+* Gmail SMTP is used for email delivery.
 * Google Calendar requires user authorization.
 * No production deployment configuration.
 * No SMS notification support.
 * No payment gateway integration.
 
-Future improvements may include:
+Future improvements:
 
 * SMS reminders
-* Video consultation
 * Payment integration
+* Video consultation
 * Multi-hospital support
-* Automatic appointment reminders
-* Admin analytics dashboard
+* Admin dashboard
+* Appointment reminder scheduler
 
 ---
 
 # Folder Structure
 
 ```
-HospitalManagement/
+hospital-backend/
 
 │── accounts/
 │── HospitalManagement/
 │── email-service/
-│── hospital/
 │── ai-tool-usage-log/
 │── requirements.txt
 │── README.md
@@ -278,8 +276,12 @@ HospitalManagement/
 
 ---
 
+# AI Usage
+
+ChatGPT was used during development for implementation guidance, debugging, architecture discussions, Google Calendar integration, Serverless email integration, responsive frontend improvements, and general troubleshooting. All code was reviewed, tested, and integrated by the developer before submission.
+
+---
+
 # Author
 
 Developed as part of the Mini Hospital Management System Backend Assessment.
-
-This project demonstrates authentication, appointment management, Google Calendar integration, serverless email notifications, responsive frontend development, and REST API design using Django and React.
